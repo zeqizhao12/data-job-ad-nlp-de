@@ -60,7 +60,8 @@ skills and entry requirements:
 
 **Documentation:** the [data flow](docs/data_flow.md) shows what each step reads, writes and hands over,
 and how it was checked; the [data dictionary](docs/data_dictionary.md) defines every table, column,
-category and skill. Automated [checks](tests/test_app_tables.py) on the app tables run on every push.
+category and skill; the [Power BI report](docs/power_bi.md) documents its data model, Power Query steps
+and DAX measures. Automated [checks](tests/test_app_tables.py) on the app tables run on every push.
 
 The Bundesagentur does not offer an official public API. Access follows the
 documentation of the community project [bundesAPI](https://github.com/bundesAPI/jobsuche-api). 
@@ -291,10 +292,12 @@ data-job-ad-nlp-de/
 ├── .streamlit/
 │   └── config.toml           # app themes (light and dark)
 ├── reports/
-│   └── figures/              # charts used in the README and report
+│   ├── figures/              # charts used in the README and report
+│   └── power_bi/             # screenshots of the Power BI report
 ├── docs/
 │   ├── data_flow.md          # sources, steps, handovers and checks
-│   └── data_dictionary.md    # tables, columns, categories and skills
+│   ├── data_dictionary.md    # tables, columns, categories and skills
+│   └── power_bi.md           # Power BI report: data model, Power Query, DAX
 ├── tests/
 │   └── test_app_tables.py    # checks on the app tables
 ├── .github/workflows/
@@ -336,6 +339,7 @@ uv run streamlit run app/app.py
 - **Statistics:** SciPy
 - **Language identification:** lingua
 - **Web app:** Streamlit, deployed on Streamlit Community Cloud
+- **BI report:** Power BI Desktop (Power Query, DAX)
 
 ## Progress
 

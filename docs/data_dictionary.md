@@ -1,6 +1,7 @@
 # Data dictionary
 
-Definitions of every table and column in the project, the allowed values, and where
+Definitions of every table and column in the project (the Power BI model is described in
+[power_bi.md](power_bi.md)), the allowed values, and where
 each column comes from. The order follows the [data flow](data_flow.md).
 
 Contents:
@@ -143,8 +144,9 @@ Assigned from the job title. The first matching rule wins, in this order:
 ### Seniority
 
 From the title. `senior` (senior, lead, principal, staff, head of, Leiter …), `junior`
-(junior, Einsteiger, trainee, graduate, Absolvent, entry …), `junior and senior` (both,
-e.g. "(Junior/Senior) Data Analyst"), `not stated`.
+(junior, Einsteiger, trainee, graduate, Absolvent, entry …), `not stated`. The rule also
+has a value `junior and senior` for titles with both words, e.g. "(Junior/Senior) Data
+Analyst"; it does not occur in the current data (1,258 not stated, 434 senior, 76 junior).
 
 ### Experience level
 
