@@ -8,6 +8,7 @@ Federal Employment Agency).
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue)
 ![Status](https://img.shields.io/badge/status-complete-brightgreen)
+[![Data checks](https://github.com/zeqizhao12/data-job-ad-nlp-de/actions/workflows/checks.yml/badge.svg)](https://github.com/zeqizhao12/data-job-ad-nlp-de/actions/workflows/checks.yml)
 [![Live app](https://img.shields.io/badge/live%20app-Streamlit-FF4B4B)](https://data-jobs-de.streamlit.app/)
 
 **Live app: [data-jobs-de.streamlit.app](https://data-jobs-de.streamlit.app/)** — click the skills you have and see which data role fits you best and what to learn next.
@@ -56,6 +57,10 @@ skills and entry requirements:
 | **After cleaning** | 3,170 ads (3,460 with a location in Germany; 203 exact and 87 near-duplicate copies removed, most of them ads published again between the two snapshots) |
 | **Data roles** | 1,777 ads pass the title rule; 1,768 after removing ads that matched only through an employer name ("NTT DATA"): 1,062 from the first snapshot, 706 from the second |
 | **Content** | Title, employer, location, contract type, home office option, publication date, full ad text |
+
+**Documentation:** the [data flow](docs/data_flow.md) shows what each step reads, writes and hands over,
+and how it was checked; the [data dictionary](docs/data_dictionary.md) defines every table, column,
+category and skill. Automated [checks](tests/test_app_tables.py) on the app tables run on every push.
 
 The Bundesagentur does not offer an official public API. Access follows the
 documentation of the community project [bundesAPI](https://github.com/bundesAPI/jobsuche-api). 
@@ -287,6 +292,13 @@ data-job-ad-nlp-de/
 │   └── config.toml           # app themes (light and dark)
 ├── reports/
 │   └── figures/              # charts used in the README and report
+├── docs/
+│   ├── data_flow.md          # sources, steps, handovers and checks
+│   └── data_dictionary.md    # tables, columns, categories and skills
+├── tests/
+│   └── test_app_tables.py    # checks on the app tables
+├── .github/workflows/
+│   └── checks.yml            # runs the checks on every push
 ├── src/                      # helper from the course template (not used by the notebooks)
 ├── pyproject.toml            # dependencies (managed with uv)
 └── README.md
@@ -320,6 +332,7 @@ uv run streamlit run app/app.py
 - **Visualisation:** matplotlib
 - **Environment:** uv, Jupyter, VS Code
 - **Version control:** Git, GitHub
+- **Testing:** pytest, GitHub Actions
 - **Statistics:** SciPy
 - **Language identification:** lingua
 - **Web app:** Streamlit, deployed on Streamlit Community Cloud
@@ -346,7 +359,7 @@ uv run streamlit run app/app.py
 transitioning into data science.
 
 [Website](https://zeqizhao12.github.io/) ·
-[LinkedIn](https://www.linkedin.com/in/zeqi-zhao-13a392402)
+[LinkedIn](https://www.linkedin.com/in/zeqi-zhao)
 
 This project was created as part of the StackFuel Data Science portfolio
 programme.
