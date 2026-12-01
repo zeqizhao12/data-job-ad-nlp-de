@@ -10,10 +10,11 @@ BI Desktop with Power Query, a two-table data model and DAX measures.
 
 - **Choose a role** with the slicer at the top. Every visual on the page follows the
   selection.
-- **Compare roles at a glance** in the heatmap: one row per role, one column per skill,
-  darker = more ads ask for the skill.
-- **See how firm a requirement is** in the bar chart: for each skill, the share of ads
-  that require it and the share that list it only as nice-to-have.
+- **Compare roles at a glance** in the heatmap: the ten most frequent skills as rows, one
+  column per role, darker = more ads ask for the skill.
+- **See how firm a requirement is** in the bar chart: for the ten most frequent skills,
+  the share of ads that require each skill and the share that list it only as
+  nice-to-have.
 - **Read the two key numbers** on the cards: how many ads are in the current selection,
   and what share of them ask for SQL.
 
@@ -97,7 +98,7 @@ app tables.
 | Card | Anzahl Anzeigen |
 | Card | Anteil SQL |
 | Slicer | `ads[role]` |
-| Matrix with colour scale (heatmap) | rows `ads[role]`, columns `ad_skills[skill]`, values Anteil |
-| Stacked bar chart | axis `ad_skills[skill]`, legend `ad_skills[status]`, values Anteil |
+| Matrix with colour scale (heatmap) | rows `ad_skills[skill]` (top 10 by Anteil), columns `ads[role]`, values Anteil |
+| Stacked bar chart | axis `ad_skills[skill]` (top 10 by Anteil), legend `ad_skills[status]`, values Anteil |
 
 ![Heatmap of skill shares by role](../reports/power_bi/heatmap.png)
